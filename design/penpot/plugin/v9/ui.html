@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<style>
+  body{font:14px Inter,Arial,sans-serif;padding:18px;background:#111318;color:#F5F6F8;margin:0}
+  b{color:#4EAA91;letter-spacing:.08em}p{line-height:1.55;color:#A6ACB7}
+</style>
+<b>MYFOLIO DESIGN SYSTEM</b>
+<p id="status">Preparing native editable frames…</p>
+<script>
+  window.addEventListener('message',e=>{
+    if(e.data&&e.data.type==='myfolio-status')document.getElementById('status').textContent=e.data.text;
+  });
+</script>
+</html>

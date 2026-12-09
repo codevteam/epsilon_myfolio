@@ -1,0 +1,8 @@
+{
+  "name": "Myfolio Generator · v6",
+  "description": "Myfolio design system and public and CMS interface screens.",
+  "code": "plugin-v6.js",
+  "version": 2,
+  "permissions": ["content:write"],
+  "icon": "icon.svg"
+}

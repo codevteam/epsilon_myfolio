@@ -1,0 +1,224 @@
+"GET /manifest.json HTTP/1.1" 200 -
+code 404, message File not found
+"GET /favicon.ico HTTP/1.1" 404 -
+"GET /manifest.json HTTP/1.1" 200 -
+"GET /icon.svg HTTP/1.1" 200 -
+"GET /plugin.js HTTP/1.1" 200 -
+"GET /plugin.js HTTP/1.1" 200 -
+"GET /test/manifest.json HTTP/1.1" 200 -
+"GET /test/icon.svg HTTP/1.1" 200 -
+"GET /test/manifest.json HTTP/1.1" 304 -
+"GET /test/plugin.js HTTP/1.1" 200 -
+"GET /manifest.json HTTP/1.1" 304 -
+"GET /plugin.js HTTP/1.1" 200 -
+code 404, message File not found
+"GET /manifest.json/manifest.json?rev=2 HTTP/1.1" 404 -
+"GET /manifest.json HTTP/1.1" 200 -
+"GET /plugin-v2.js HTTP/1.1" 200 -
+"GET /manifest.json HTTP/1.1" 304 -
+"GET /plugin-v2.js HTTP/1.1" 304 -
+"GET /manifest.json HTTP/1.1" 304 -
+"GET /plugin-v2.js HTTP/1.1" 200 -
+"GET /test/manifest.json HTTP/1.1" 304 -
+"GET /test/plugin.js HTTP/1.1" 200 -
+code 404, message File not found
+"GET /test/%3Chtml%3E%3Cbody%20style=%22font:14px%20sans-serif;padding:16px;background: HTTP/1.1" 404 -
+"GET /manifest.json HTTP/1.1" 304 -
+"GET /plugin-v2.js HTTP/1.1" 200 -
+"GET /test/manifest.json HTTP/1.1" 304 -
+"GET /test/plugin.js HTTP/1.1" 200 -
+"GET /test/ui.html HTTP/1.1" 200 -
+"GET /plugin-v2.js HTTP/1.1" 200 -
+"GET /plugin-v3.txt HTTP/1.1" 200 -
+"GET /manifest.json HTTP/1.1" 200 -
+"GET /manifest.json HTTP/1.1" 304 -
+"GET /plugin-v4.js HTTP/1.1" 200 -
+"GET /ui.html HTTP/1.1" 200 -
+code 404, message File not found
+"GET /manifest.json/manifest.json?rev=5 HTTP/1.1" 404 -
+"GET /manifest.json HTTP/1.1" 200 -
+"GET /plugin-v5.js HTTP/1.1" 200 -
+"GET /v6/manifest.json HTTP/1.1" 200 -
+"GET /v6/icon.svg HTTP/1.1" 200 -
+"GET /v6/manifest.json HTTP/1.1" 304 -
+"GET /v6/plugin-v6.js HTTP/1.1" 200 -
+"GET /manifest.json HTTP/1.1" 304 -
+"GET /plugin-v5.js HTTP/1.1" 200 -
+"GET /v7/manifest.json HTTP/1.1" 200 -
+"GET /v7/icon.svg HTTP/1.1" 200 -
+"GET /v7/manifest.json HTTP/1.1" 304 -
+"GET /v7/plugin-v7.js HTTP/1.1" 200 -
+"GET /v6/manifest.json HTTP/1.1" 304 -
+"GET /v6/plugin-v6.js HTTP/1.1" 304 -
+"GET / HTTP/1.1" 200 -
+code 404, message File not found
+"GET /favicon.ico HTTP/1.1" 404 -
+"GET /manifest.json HTTP/1.1" 200 -
+"GET /ui.html HTTP/1.1" 200 -
+"GET /v7/ HTTP/1.1" 200 -
+"GET /v7/manifest.json HTTP/1.1" 200 -
+"GET /icon.svg HTTP/1.1" 200 -
+"GET /test/ HTTP/1.1" 200 -
+"GET /test/ui.html HTTP/1.1" 200 -
+"GET /manifest.json HTTP/1.1" 200 -
+"GET /icon.svg HTTP/1.1" 200 -
+"GET /plugin-v7.js HTTP/1.1" 200 -
+"GET /ui.html HTTP/1.1" 200 -
+"GET /manifest.json HTTP/1.1" 304 -
+"GET /plugin-v7.js HTTP/1.1" 304 -
+"GET /manifest.json HTTP/1.1" 304 -
+"GET /plugin-v7.js HTTP/1.1" 200 -
+"GET /plugin-v7.js HTTP/1.1" 200 -
+"GET /plugin-v7.js HTTP/1.1" 200 -
+"GET /manifest.json HTTP/1.1" 304 -
+"GET /plugin-v7.js HTTP/1.1" 200 -
+"GET /plugin-v7.js HTTP/1.1" 200 -
+"GET /manifest.json HTTP/1.1" 304 -
+"GET /plugin-v7.js HTTP/1.1" 304 -
+"GET /manifest.json HTTP/1.1" 304 -
+"GET /plugin-v7.js HTTP/1.1" 200 -
+"GET /manifest.json HTTP/1.1" 304 -
+"GET /manifest.json HTTP/1.1" 304 -
+"GET /plugin-v7.js HTTP/1.1" 200 -
+"GET /manifest.json HTTP/1.1" 304 -
+"GET /manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 200 -
+"GET /icon.svg HTTP/1.1" 304 -
+"GET /manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+"GET /manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+"GET /plugin-v8.js HTTP/1.1" 200 -
+"GET /manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+"GET /plugin-v8.js HTTP/1.1" 304 -
+"GET /manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+"GET /plugin-v8.js HTTP/1.1" 304 -
+"GET /v7/manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 200 -
+"GET /v7/icon.svg HTTP/1.1" 200 -
+"GET /v7/plugin-v7.js HTTP/1.1" 200 -
+code 404, message File not found
+"GET /v7/ui.html?__penpot_plugin_resource_cache_bust=2.20.0-RC7-1796808847 HTTP/1.1" 404 -
+"GET /manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+"GET /plugin-v8.js HTTP/1.1" 200 -
+"GET /manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 200 -
+"GET /manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+"GET /plugin-v8.js HTTP/1.1" 200 -
+"GET /manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+"GET /plugin-v8.js HTTP/1.1" 304 -
+"GET /manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 200 -
+"GET /plugin-v8.js HTTP/1.1" 200 -
+"GET /v8/manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 200 -
+"GET /v8/icon.svg HTTP/1.1" 200 -
+"GET /v8/manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+"GET /v8/plugin-v8.js HTTP/1.1" 200 -
+"GET /v8/manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 200 -
+"GET /v8/manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+"GET /v8/plugin-v8.js HTTP/1.1" 304 -
+code 404, message File not found
+"GET /v7/ui.html?__penpot_plugin_resource_cache_bust=2.20.0-RC7-1796808847 HTTP/1.1" 404 -
+"GET /v7/ui.html?__penpot_plugin_resource_cache_bust=2.20.0-RC7-1796808847 HTTP/1.1" 200 -
+"GET /manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 200 -
+"GET /v8/manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+"GET /manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+"GET /manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+"GET /v8/plugin-v8.js HTTP/1.1" 304 -
+"GET /v9/manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 200 -
+"GET /v9/manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+code 404, message File not found
+"GET /plugin-v9.js HTTP/1.1" 404 -
+"GET /v9/manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 200 -
+code 404, message File not found
+"GET /v9/v9/icon.svg HTTP/1.1" 404 -
+"GET /v9/manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+"GET /v9/plugin-v9.js HTTP/1.1" 200 -
+"GET /v9/ui.html?__penpot_plugin_resource_cache_bust=2.20.0-RC7-1796808847 HTTP/1.1" 200 -
+"GET /v9/manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 200 -
+"GET /manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 200 -
+"GET /v8/manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+"GET /v9/manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+"GET /manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+"GET /manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+"GET /v8/manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+"GET /v9/manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+"GET / HTTP/1.1" 200 -
+code 404, message File not found
+"GET /favicon.ico HTTP/1.1" 404 -
+"GET /manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+"GET /v8/manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+"GET /v9/manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+"GET /manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 200 -
+"GET /v7/manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 200 -
+"GET /v8/manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+"GET /v9/manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+"GET /icon.svg HTTP/1.1" 304 -
+"GET /v7/icon.svg HTTP/1.1" 304 -
+"GET /v8/icon.svg HTTP/1.1" 304 -
+code 404, message File not found
+"GET /v9/v9/icon.svg HTTP/1.1" 404 -
+"GET /manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+code 404, message File not found
+"GET /v9/v9/icon.svg HTTP/1.1" 404 -
+"GET /manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+"GET /plugin-v10.js HTTP/1.1" 200 -
+code 404, message File not found
+"GET /v9/v9/icon.svg HTTP/1.1" 404 -
+"GET /manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+"GET /plugin-v10.js HTTP/1.1" 304 -
+code 404, message File not found
+"GET /v9/v9/icon.svg HTTP/1.1" 404 -
+"GET /manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 200 -
+code 404, message File not found
+"GET /v9/v9/icon.svg HTTP/1.1" 404 -
+"GET /manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+"GET /plugin-v10.js HTTP/1.1" 200 -
+code 404, message File not found
+"GET /v9/v9/icon.svg HTTP/1.1" 404 -
+"GET /manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 200 -
+code 404, message File not found
+"GET /v9/v9/icon.svg HTTP/1.1" 404 -
+"GET /manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+"GET /plugin-v10.js HTTP/1.1" 200 -
+code 404, message File not found
+"GET /v9/v9/icon.svg HTTP/1.1" 404 -
+"GET /manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 200 -
+code 404, message File not found
+"GET /v9/v9/icon.svg HTTP/1.1" 404 -
+"GET /manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+"GET /plugin-v10.js HTTP/1.1" 200 -
+code 404, message File not found
+"GET /v9/v9/icon.svg HTTP/1.1" 404 -
+"GET /manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 200 -
+code 404, message File not found
+"GET /v9/v9/icon.svg HTTP/1.1" 404 -
+"GET /plugin-v11.js HTTP/1.1" 200 -
+code 404, message File not found
+"GET /v9/v9/icon.svg HTTP/1.1" 404 -
+"GET /manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+"GET /plugin-v11.js HTTP/1.1" 304 -
+code 404, message File not found
+"GET /v9/v9/icon.svg HTTP/1.1" 404 -
+"GET /manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+"GET /plugin-v11.js HTTP/1.1" 304 -
+"GET /manifest.json HTTP/1.1" 200 -
+"GET /plugin-v11.js HTTP/1.1" 200 -
+code 404, message File not found
+"GET /v9/v9/icon.svg HTTP/1.1" 404 -
+"GET /manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+"GET /plugin-v11.js HTTP/1.1" 200 -
+"GET /manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+"GET /v7/manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+"GET /v9/manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+"GET /v8/manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+code 404, message File not found
+"GET /v9/v9/icon.svg HTTP/1.1" 404 -
+"GET /manifest.json?version=2.20.0-RC7-1796808847 HTTP/1.1" 304 -
+code 404, message File not found
+"GET /v9/v9/icon.svg HTTP/1.1" 404 -
+code 404, message File not found
+"GET /v9/v9/icon.svg HTTP/1.1" 404 -
+code 404, message File not found
+"GET /v9/v9/icon.svg HTTP/1.1" 404 -
+code 404, message File not found
+"GET /v9/v9/icon.svg HTTP/1.1" 404 -
+code 404, message File not found
+"GET /v9/v9/icon.svg HTTP/1.1" 404 -
+code 404, message File not found
+"GET /v9/v9/icon.svg HTTP/1.1" 404 -
+"GET /plugin-v11.js HTTP/1.1" 304 -

@@ -1,0 +1,8 @@
+{
+  "name": "Myfolio Plugin Connectivity Check",
+  "description": "Temporary minimal plugin to confirm local loading.",
+  "version": 2,
+  "code": "plugin.js",
+  "icon": "icon.svg",
+  "permissions": ["content:write"]
+}
