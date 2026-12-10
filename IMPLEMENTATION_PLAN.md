@@ -1,52 +1,83 @@
 # Implementation Plan
 
-This plan follows the mandatory sequence in `doc/0-product-and-agent-brief.md`. Each phase should end with a report of completed work, files, database changes, dependencies, verification, limitations, and remaining work. Later phases remain gated by the approval checkpoint in the brief.
+This plan follows the approved multi-tenant direction in [ADR-001](doc/decisions/ADR-001-multi-tenant-portfolio-service.md) and its acceptance criteria in [the product brief](doc/0-product-and-agent-brief.md). Keep the existing Laravel/Vue application, visual design, and shared CMS panel.
 
-## Phase 0 — Project Planning and Technical Foundation
+## Current status
 
-**Status: Complete; awaiting user review before Phase 1.**
+The repository is a running prototype with a public design and CMS shell. It does not yet have persistent portfolio content, tenant isolation, customer onboarding, approval workflows, or contact-message storage. Registration is currently disabled and the dashboard has a transitional single-admin email guard. Do not enable customer onboarding until tenant-scoped authorization and email delivery are verified.
 
-- [x] Inspect workspace and verify installed tooling.
-- [x] Confirm compatible PHP, Node, Laravel, and MySQL version lines.
-- [x] Add Docker Compose development configuration for PHP 8.5, Node 26, and MySQL 8.4.
-- [x] Add optional build/runtime inputs for organization-approved container and package mirrors; leave them unset by default.
-- [x] Record architecture, database plan, and phased implementation plan.
-- [x] Build the PHP and frontend images; verify PHP 8.5.9 with `pdo_mysql`, Node 26.13.1, and npm 11.12.1.
-- [x] Start MySQL 8.4, confirm healthy status, and verify a PHP PDO connection.
-- [x] Create Laravel 13 with the official Vue starter kit.
-- [x] Install and lock PHP and JavaScript dependencies.
-- [x] Confirm application starts and Vite assets compile in Docker.
-- [x] Confirm MySQL container health and PHP PDO connectivity.
-- [x] Confirm Laravel database configuration, TypeScript check, and baseline automated tests.
-- [x] Complete Phase 0 report and acceptance review.
+## Phase 0 — Product decisions and operational prerequisites
 
-**Verification (2026-12-08):** Laravel 13.45.0 runs on PHP 8.5.9; Composer 2.11.3 and Node 26.13.1 are used in Docker. Composer and npm dependencies were resolved from their default official repositories, with no custom mirrors configured. `composer validate --strict`, `npm run build`, `npm run types:check`, and `php artisan test` passed (42 tests, 147 assertions). Docker Compose app, frontend, and MySQL services start; Laravel returns HTTP 200; Vite's `/@vite/client` endpoint is available; Laravel reports all five starter-kit migrations applied to MySQL. The generated scaffold includes baseline auth/settings routes and migrations; Phase 2 must review the starter-kit routes before any admin access is exposed. No portfolio domain tables were added in Phase 0.
+- [x] Record that customers edit their own resumes.
+- [x] Record independent administrator approval/blocking for users and resumes.
+- [x] Record owner-scoped messages and one shared role-aware CMS.
+- [x] Record support for multiple addresses per resume.
+- [ ] Decide whether one customer may own multiple resumes in the first release.
+- [ ] Decide whether first-release addresses are path aliases only or include custom domains.
+- [ ] Decide the account and resume approval sequence and whether approval is manual for every submission.
+- [ ] Configure and verify real SMTP delivery; the current local mailer uses `log` and cannot deliver verification emails.
+- [ ] Verify Bale's official bot API and test webhook/reply behavior.
 
-## Phase 1 — Design System and UI Foundation
+**Checkpoint:** Confirm the remaining decisions, environment requirements, and public-service terms before building onboarding.
 
-- Implement semantic color tokens and Light/Dark/System themes.
-- Add Vazirmatn and Inter, responsive type and spacing scales, RTL/LTR support, accessible shared controls, and public/admin layouts.
+## Phase 1 — Tenant and authorization foundation
 
-## Phase 2 — Database and CMS Backend
+- Model users, portfolios, portfolio memberships, platform-level roles, and independent user/portfolio moderation states.
+- Bootstrap the initial platform administrator securely; never promote the first public registrant.
+- Add policies and scoped queries for all portfolio-owned content and private messages.
+- Configure SMTP and test email verification and resend flows.
+- Keep public registration closed until the foundation and authorization checks pass.
 
-- Add migrations, models, relationships, translated content, profile/post/category/tag/skill/media management, validated content blocks, authentication, authorization, publication states, and timeline ordering.
+**Acceptance:** A platform administrator can approve/block accounts and portfolios independently. A customer cannot view or mutate another portfolio by changing a route, identifier, or request payload.
 
-## Phase 3 — Admin Dashboard
+## Phase 2 — Customer onboarding and moderation
 
-- Build dashboard, profile and post editors, translations, content blocks, timeline ordering, taxonomy/skill management, media library, protected previews, and SEO editing.
+- Enable customer registration and email verification.
+- Create a customer workspace and initial resume in a non-public state.
+- Add administrator review, approval, blocking, reason/history, and customer-facing status feedback.
+- Ensure blocked accounts cannot sign in to the workspace and blocked/unapproved resumes never resolve publicly.
 
-## Phase 4 — Public Website
+**Acceptance:** Registration does not grant administrator permissions; user approval and resume approval are separately enforced on the server.
 
-- Build the bilingual public homepage, identity card, expertise, timeline and filters, featured projects, case studies, Now section, contact entry point, footer, and browser-history-aware detail overlays.
+## Phase 3 — Shared CMS and portfolio content
 
-## Phase 5 — Communication, SEO, and Analytics
+- Replace mock CMS inputs with persistent CRUD for profile, localized content, posts/timeline, skills, media, SEO, and resume downloads.
+- Keep one panel with role-scoped navigation: owners manage their portfolios; platform administrators manage accounts, approvals, support, and global settings.
+- Preserve the current portfolio as an initial portfolio record with its existing visual presentation.
 
-- Implement contact submission and private message management, SEO metadata, sitemap, language alternates, lightweight first-party analytics, and resume download/print view.
+**Acceptance:** Customer edits affect only their own approved portfolio. Drafts remain private, and public content comes from approved database records.
 
-## Phase 6 — Quality Assurance and Optimization
+## Phase 4 — Addresses and public portfolio resolution
 
-- Verify critical workflows, accessibility, responsive layouts, themes, RTL/LTR, reduced motion, file security, authorization, performance, and SEO; fix critical issues.
+- Add one primary address and optional aliases per portfolio, with uniqueness, reserved paths, and canonical redirects.
+- Resolve localized public pages and post URLs through the owning portfolio.
+- Include only approved and published addresses/content in canonical metadata, language alternates, and sitemaps.
+- Custom domains remain deferred unless explicitly approved after the open decision is resolved.
 
-## Phase 7 — Deployment and Documentation
+**Acceptance:** Multiple addresses display the same portfolio without duplicating content; aliases redirect consistently; blocked and unpublished portfolios are not public.
 
-- Prepare production configuration, storage and database guidance, deployment instructions, administrator guide, and maintenance documentation.
+## Phase 5 — Contact inbox and owner delivery
+
+- Persist contact requests and replies under the portfolio that received them.
+- Build the inbox into the existing CMS, with owner-only access, admin support access, statuses, internal notes, and audit history.
+- Route web-form replies through email and notify the portfolio owner's configured channels.
+
+**Acceptance:** Every message is visible only to its owner and authorized platform administrators; every reply remains attached to the correct conversation.
+
+## Phase 6 — Telegram and Bale integrations
+
+- Implement provider connection and recipient setup per portfolio owner.
+- Receive webhooks securely, deduplicate provider updates, persist provider/chat/message mappings, and queue outgoing delivery with retries.
+- Support direct bot conversations and replies in the original bot channel. Keep form-only messages on email unless the visitor links a bot conversation.
+- Audit the acting user, outgoing message, provider, and delivery result; protect and rotate tokens.
+
+**Acceptance:** A reply to a mapped admin notification reaches only the correct visitor and portfolio. Duplicate webhooks do not duplicate conversations or replies.
+
+## Phase 7 — Quality, security, and launch readiness
+
+- Verify tenant isolation across reads, writes, files, previews, exports, notifications, and public routes.
+- Test approval/blocking state transitions and recovery paths.
+- Test spam prevention, rate limits, webhook authentication, bot failures, retry behavior, privacy notices, and data retention.
+- Verify responsive RTL/LTR user and admin flows, accessibility, SEO, backups, and monitoring.
+
+**Acceptance:** No cross-portfolio access is possible; onboarding, approval, editing, publication, contact, and reply flows work end to end; operational credentials and email delivery are configured outside source control.

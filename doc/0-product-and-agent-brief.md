@@ -13,11 +13,27 @@ Do not skip requirements, arbitrarily change architectural decisions, or introdu
 
 Development must be incremental, testable, and organized into clearly defined phases.
 
+## Confirmed Product Direction — 2026-12-10
+
+This addendum supersedes conflicting single-owner assumptions elsewhere in this brief. Myfolio is being expanded into a multi-tenant service for individual portfolio/resume sites. The decisions below are approved for future implementation; this document records scope and does not imply the SaaS features are already implemented.
+
+- Customers can register and edit their own resume without requiring the platform administrator to make routine content changes.
+- The platform administrator must approve each user account and each resume independently. The administrator can block either one independently. Email verification and administrator approval are separate requirements.
+- Every public resume and its messages belong to a specific portfolio owner. Contact messages must be visible to that owner in the shared CMS and may be routed to that owner's configured Telegram and Bale destinations.
+- Keep one shared CMS application and panel. The panel changes its navigation and actions by role and active portfolio; do not build a separate administrator product.
+- A resume may have multiple public addresses. Address aliases must resolve to one portfolio record; they must not duplicate resume content. The choice between path aliases and custom domains is open. Start with path aliases unless a later decision approves domain mapping.
+- Only a platform administrator can grant platform-level roles, approve/block accounts, approve/block resumes, and manage global service settings. A customer can edit only portfolios for which they have an authorized membership.
+- The initial customer workflow and privacy requirements must be finalized before implementation. Payments, subscription tiers, public sharing defaults, and custom-domain support are not decided by this addendum.
+
+Implementation constraints for messaging: the database remains the source of truth for conversations. Telegram/Bale notifications and replies must map back to the correct portfolio and conversation. A website form submission alone does not provide a Telegram/Bale chat destination for the visitor; direct bot replies require the visitor to start and link a bot conversation. For form-only messages, email remains the reply path unless the visitor links a bot conversation.
+
+See [ADR-001](decisions/ADR-001-multi-tenant-portfolio-service.md), [ARCHITECTURE.md](../ARCHITECTURE.md), and [IMPLEMENTATION_PLAN.md](../IMPLEMENTATION_PLAN.md) for the architecture and delivery sequence.
+
 ---
 
 # 1. Product Vision
 
-Build a modern, minimalist, bilingual personal website that serves three primary purposes:
+Build a modern, minimalist, bilingual portfolio service where each customer can maintain an individual professional identity and resume. The service must:
 
 1. Present the owner's professional identity and background.
 2. Showcase professional experience, projects, certificates, and achievements.
@@ -34,14 +50,14 @@ The main visual experience should combine:
 - Subtle motion and depth effects.
 - A persistent contact call-to-action.
 
-The website must be fully manageable through a custom admin dashboard.
+Each portfolio must be manageable by its owner through the shared CMS. Platform administrators use that same CMS for account and portfolio moderation and global service management.
 
 ## Target Audiences
 
 The website serves two primary audiences:
 
-- Recruiters and companies looking for professional talent.
-- Clients and organizations looking for software development services.
+- Individual professionals who need a bilingual digital resume and portfolio.
+- Recruiters, companies, clients, and organizations viewing those public portfolios.
 
 The design and content structure must address both audiences without making the website feel like a commercial agency website.
 
@@ -118,9 +134,9 @@ Individual posts must have their own URLs for SEO, bookmarking, and sharing.
 
 Post details should preferably open in an overlay or modal when navigating from the homepage, while still supporting direct URL access and browser navigation.
 
-## 3.2 Admin Dashboard
+## 3.2 Shared CMS and Access Roles
 
-The admin dashboard is a private CMS used to manage all public content.
+The CMS is a shared application and panel used by platform administrators and portfolio customers. Its UI and actions are scoped to the signed-in user's permissions and active portfolio.
 
 Main modules:
 
@@ -135,9 +151,9 @@ Main modules:
 - Analytics
 - SEO & Site Settings
 
-Only authorized administrators can access the dashboard.
+The platform administrator has cross-portfolio oversight and can approve or block users and resumes independently. A customer can edit their own approved portfolio and its content without administrator assistance. Customer access must never expose another customer's private or draft content.
 
-The initial version requires only one administrator account. Do not implement complex multi-role authorization unless it becomes necessary.
+Use explicit authorization policies for platform-level and portfolio-scoped actions. Do not infer platform administrator access from public registration, email verification, or ownership of a portfolio. Keep the initial role model small: platform administrator and portfolio owner; add editor/member roles only when an approved use case requires them.
 
 ---
 
@@ -433,7 +449,7 @@ Each project card should display:
 - Project category.
 - Link to project details.
 
-Allow administrators to select featured projects.
+Allow portfolio owners to select featured projects within their own portfolio.
 
 ## 6.5 Project Case Studies
 
@@ -558,14 +574,14 @@ Requirements:
 
 Messages must be stored in the database.
 
-Admin message statuses:
+Portfolio message statuses:
 
 - New
 - In Progress
 - Replied
 - Closed
 
-Administrators must be able to read messages, update their status, and add internal notes.
+The owner of the portfolio associated with a message must be able to read and manage that message. Platform administrators may review messages for service support. Enforce portfolio scoping for every read, update, note, notification, and reply operation.
 
 Do not expose private message data publicly.
 
@@ -583,12 +599,14 @@ Display:
 
 # 7. Content Management System
 
-The admin dashboard must provide complete management of the public website.
+The shared CMS must provide portfolio-scoped management of public content and platform-wide user/portfolio moderation for authorized platform administrators.
 
 ## 7.1 Dashboard
 
 Display:
 
+- Users awaiting approval and blocked users (platform administrator only).
+- Resumes awaiting approval and blocked resumes (platform administrator only).
 - Total published posts.
 - Total timeline events.
 - Total contact messages.
@@ -601,7 +619,16 @@ Do not build a complicated analytics system in the initial phase.
 
 ## 7.2 Profile Management
 
-Administrators must be able to edit:
+Portfolio owners must be able to edit their own profile and resume content. Platform administrators can review and moderate portfolios, but routine content changes do not require administrator editing.
+
+The platform administrator must be able to edit or control:
+
+- User approval and blocking.
+- Resume approval and blocking.
+- Portfolio ownership and role assignment.
+- Global service settings.
+
+The customer-facing profile editor must support:
 
 - Name.
 - Professional title.
@@ -683,7 +710,7 @@ Drag-and-drop sorting must work with keyboard alternatives where practical.
 
 Implement a preview mode.
 
-Administrators must be able to:
+Portfolio owners must be able to:
 
 - Preview unpublished posts.
 - Preview Persian and English content.
@@ -748,10 +775,26 @@ Features:
 - Status changes.
 - Internal notes.
 - Optional email notification.
+- Owner-routed notifications through Telegram and Bale when the portfolio owner has connected a destination.
+- Replies from the CMS and supported bot conversations, attached to the original conversation and audited.
+
+Website form submissions are associated with the portfolio being viewed. A form-only message can be answered by email. Direct Telegram/Bale replies require the visitor to start and link the relevant bot conversation first.
 
 Do not send emails automatically without a properly configured mail transport.
 
-## 7.9 SEO Management
+## 7.9 Approval and Moderation
+
+User accounts and resumes must have separate moderation states. Both require platform-administrator approval before a resume is publicly visible. An administrator may block a user account or a resume independently. Keep the actor, time, and reason for each moderation action.
+
+Recommended default behavior, to confirm before implementation:
+
+- A blocked account cannot access its workspace, and all of its resumes become private.
+- A blocked resume becomes private while the account and any other resumes remain unaffected.
+- Pending, blocked, and draft resumes are excluded from public routes, search engines, sitemaps, and public aliases.
+
+Email verification is a separate authentication requirement and does not count as administrator approval.
+
+## 7.10 SEO Management
 
 Support:
 
@@ -778,7 +821,7 @@ SEO rendering must work for search engine crawlers.
 
 Use server-side rendering for public pages where supported and practical. Do not rely exclusively on client-side JavaScript for critical SEO content.
 
-## 7.10 Analytics
+## 7.11 Analytics
 
 Implement lightweight first-party analytics.
 
@@ -798,7 +841,7 @@ Provide basic filtering and date ranges in the dashboard.
 
 Analytics should not significantly affect page performance.
 
-## 7.11 Site Settings
+## 7.12 Site Settings
 
 Manage:
 
@@ -826,11 +869,23 @@ You may adjust implementation details when necessary, but document and justify m
 
 ### users
 
-Administrator authentication.
+Authentication identities with email verification and account moderation state. Platform-level administrator permission is separate from customer ownership and is never granted by public registration.
+
+### portfolios
+
+One independently moderated resume/portfolio. A user may own or be a member of a portfolio through a membership record. The first-release limit on the number of portfolios per customer remains an open product decision.
+
+### portfolio_memberships
+
+Associates users with portfolios and portfolio-scoped roles. Every content and private-message operation must authorize through this relationship or an explicit platform-administrator permission.
+
+### portfolio_addresses
+
+Public addresses and aliases linked to one portfolio. Multiple addresses must not duplicate profile or post records. Each portfolio has one canonical address. The exact address type (path alias or custom domain) remains open.
 
 ### profiles
 
-Main profile information.
+Main profile information, owned by a portfolio. A resume is independently approved/blocked from its user account and has its own publication state.
 
 ### profile_translations
 
@@ -847,6 +902,7 @@ Main content entity.
 Suggested fields:
 
 - id
+- portfolio_id
 - type
 - slug
 - cover_media_id
@@ -941,6 +997,7 @@ Contact requests.
 Suggested fields:
 
 - id
+- portfolio_id
 - request_type
 - name
 - email
@@ -955,6 +1012,10 @@ Suggested fields:
 ### contact_message_notes
 
 Private administrative notes.
+
+### message_channel_deliveries
+
+Provider and external-message mapping metadata for Telegram/Bale notifications and replies. Keep provider credentials encrypted and separate from user-facing content. Link every delivery and reply to a portfolio and conversation so owner routing and audit history are enforced.
 
 ### settings
 
@@ -1232,24 +1293,21 @@ Acceptance criteria:
 
 Tasks:
 
-1. Implement database migrations.
-2. Create models and relationships.
-3. Implement profile management.
-4. Implement translations.
-5. Implement post management.
-6. Implement categories and tags.
-7. Implement skills.
-8. Implement media management.
-9. Implement content block validation.
-10. Implement admin authentication and authorization.
-11. Implement publication statuses.
-12. Implement timeline sorting.
+1. Implement tenant-aware migrations for users, portfolios, memberships, and multiple addresses per portfolio.
+2. Implement role and permission policies for platform administrators and portfolio owners.
+3. Implement separate user approval/block and portfolio approval/block workflows with audit history.
+4. Create models and relationships with portfolio-scoped queries.
+5. Implement profile, translation, post, category, tag, skill, media, and content-block management.
+6. Implement publication statuses, draft privacy, and timeline sorting.
+7. Migrate the current single portfolio into an initial portfolio record.
+8. Configure real email verification before opening customer registration.
 
 Deliverables:
 
 - Functional CMS backend.
 - Database schema.
-- Admin CRUD endpoints/controllers.
+- Tenant-scoped CRUD endpoints/controllers.
+- Platform moderation and portfolio membership authorization.
 - Validation and authorization.
 - Seed data.
 
@@ -1259,13 +1317,15 @@ Acceptance criteria:
 - Translations are stored correctly.
 - Invalid data is rejected.
 - Unauthorized users cannot access protected operations.
+- Customers can access only portfolios they are members of.
+- User and portfolio approval/block states are independent and enforced server-side.
 - Database relationships work correctly.
 
-## Phase 3 — Admin Dashboard
+## Phase 3 — Shared Role-Aware CMS
 
 Tasks:
 
-1. Implement dashboard.
+1. Implement one dashboard with role-scoped customer and platform-administrator views.
 2. Implement profile editor.
 3. Implement post list and editor.
 4. Implement translation editor.
@@ -1279,13 +1339,15 @@ Tasks:
 
 Deliverables:
 
-- Fully usable admin dashboard.
+- Fully usable shared CMS dashboard.
 - Functional content editing.
 - Preview functionality.
 
 Acceptance criteria:
 
-- An administrator can manage all core public content without editing code or accessing the database directly.
+- A portfolio owner can manage their own public content without editing code or accessing the database directly.
+- A platform administrator can approve/block accounts and portfolios and manage global service settings.
+- The administrator and customer experiences use the same panel and enforce role boundaries server-side.
 - Persian and English content can be managed independently.
 - Posts can be saved as drafts and published.
 - Timeline order can be changed.
@@ -1332,19 +1394,20 @@ Tasks:
 1. Implement contact form submission.
 2. Implement conditional form fields.
 3. Implement spam protection.
-4. Implement contact message management.
-5. Implement optional email notifications.
-6. Implement SEO metadata.
-7. Implement sitemap.
-8. Implement canonical URLs.
-9. Implement language alternate links.
-10. Implement Open Graph metadata.
-11. Implement lightweight analytics.
-12. Implement resume download and print-friendly layout.
+4. Implement portfolio-owned contact message management in the shared CMS.
+5. Route notifications to each portfolio owner's configured email and messaging channels.
+6. Implement Telegram and Bale webhook intake, mapped replies, retries, and delivery audit.
+7. Implement SEO metadata.
+8. Implement sitemap.
+9. Implement canonical URLs.
+10. Implement language alternate links.
+11. Implement Open Graph metadata.
+12. Implement lightweight analytics.
+13. Implement resume download and print-friendly layout.
 
 Deliverables:
 
-- Working contact system.
+- Working portfolio-scoped contact and messaging system.
 - SEO-ready public pages.
 - Basic analytics dashboard.
 - Resume functionality.
@@ -1352,6 +1415,8 @@ Deliverables:
 Acceptance criteria:
 
 - Messages are safely stored.
+- Messages and replies are visible only to the portfolio owner and authorized platform administrators.
+- Bot replies map to the correct visitor and conversation; form-only messages use email unless the visitor has linked a bot conversation.
 - Private information is protected.
 - SEO metadata is correct for both languages.
 - Sitemap contains published public pages only.
@@ -1465,9 +1530,10 @@ Create realistic development seed data.
 
 Include:
 
-- One administrator account using environment-configured credentials.
-- One profile.
-- Persian and English profile translations.
+- One platform administrator account using environment-configured credentials.
+- At least two clearly marked demonstration customer accounts and portfolios for tenant-isolation testing.
+- One portfolio owner membership per demonstration portfolio.
+- Persian and English profile translations for each demonstration portfolio.
 - Several categories.
 - Several technical skills.
 - At least six sample timeline events.
@@ -1479,7 +1545,7 @@ Clearly mark sample data as demonstration content.
 
 Never hardcode personal information into reusable components.
 
-The public website must obtain profile and content data from the database.
+The public website must obtain profile and content data from the database. Seed accounts must not bypass the production approval rules unless a test explicitly sets approved states.
 
 ---
 

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Recorded the approved multi-tenant portfolio-service direction: customer-owned editing, separate administrator approval/blocking for accounts and resumes, portfolio-owner message routing, one shared role-aware CMS, and multiple addresses mapped to one resume.
+- Added ADR-001 and updated the product brief, architecture, database plan, design guide, and implementation roadmap. Path aliases are the recommended starting point; custom domains and other open questions remain undecided.
 - Read and recorded the product specification and phased acceptance criteria.
 - Added Docker Compose development services for PHP 8.5, Node 26, and MySQL 8.4.
 - Built the PHP and frontend images, verified the PHP MySQL driver, confirmed Node/npm versions, and verified a PHP-to-MySQL connection.

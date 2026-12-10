@@ -625,6 +625,19 @@ The CMS should prioritize usability and information density over decorative 3D e
 
 Use spatial effects only where they improve the experience.
 
+## 12.1 Multi-tenant and role-aware states
+
+The CMS remains one shared panel for portfolio customers and platform administrators. Do not design a separate admin application.
+
+- A portfolio customer sees and edits only their own portfolio and its messages.
+- A platform administrator can switch between platform-wide account/moderation views and a selected portfolio context.
+- Show separate, clear approval and blocked states for a user account and for each resume. Email verification status must not appear as a substitute for administrator approval.
+- Owners need clear feedback when a portfolio is pending, approved, rejected, or blocked; blocked content is not publicly visible.
+- Destructive or global actions such as blocking an account, blocking a resume, or changing ownership require confirmation and an audit reason.
+- Multiple public addresses should appear as aliases of one portfolio with one canonical address; do not make duplicate resume editors for aliases.
+
+The same responsive, accessible visual system must serve customer and administrator contexts, while navigation, actions, and data remain permission-scoped.
+
 The admin interface must be:
 - Responsive.
 - Accessible.

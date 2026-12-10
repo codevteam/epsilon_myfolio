@@ -142,8 +142,11 @@ docker compose up
 
 - [`doc/0-product-and-agent-brief.md`](doc/0-product-and-agent-brief.md): بریف محصول و الزامات
 - [`doc/1-product-design.md`](doc/1-product-design.md): جهت طراحی و تجربه کاربری
+- [`ARCHITECTURE.md`](ARCHITECTURE.md): معماری سرویس چندمستاجری و قواعد جداسازی داده
+- [`DATABASE.md`](DATABASE.md): طرح داده و قواعد مالکیت هر رزومه
 - [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md): برنامه اجرای فازها
+- [`doc/decisions/ADR-001-multi-tenant-portfolio-service.md`](doc/decisions/ADR-001-multi-tenant-portfolio-service.md): تصمیم‌های تأییدشده برای سرویس چندکاربره
 
 ## وضعیت فعلی
 
-مخزن شامل اسکلت Laravel، صفحه Vue، پیکربندی Docker Compose و اسناد محصول است. راه‌اندازی اولیه محیط نیازمند ساخت `.env`، تولید `APP_KEY` و اجرای migrationها است. نتایج بررسی ساخت و آزمون را فقط پس از اجرا در محیطی که Docker Engine و ابزارها در دسترس‌اند ثبت کنید.
+جهت توسعه‌ی بعدی، Myfolio به سرویس چندمستاجری رزومه و نمونه‌کار گسترش می‌یابد. تصمیم‌های مالکیت رزومه، تأیید جداگانه‌ی کاربر و رزومه، نقش مدیر سامانه، پنل مشترک و پیام‌های متعلق به صاحب رزومه در بریف و ADR ثبت شده‌اند. پیاده‌سازی این قابلیت‌ها در فازهای بعدی است؛ وضعیت و معیارهای پذیرش در `IMPLEMENTATION_PLAN.md` آمده‌اند.
