@@ -25,6 +25,13 @@ services:
       DB_DATABASE: epsilon
       DB_USERNAME: epsilon
       DB_PASSWORD: local-dev-only
+      MAIL_MAILER: smtp
+      MAIL_HOST: mailpit
+      MAIL_PORT: 1025
+      MAIL_USERNAME: null
+      MAIL_PASSWORD: null
+      MAIL_FROM_ADDRESS: hello@example.com
+      MAIL_FROM_NAME: Epsilon Myfolio
     ports:
       - "8000:8000"
     depends_on:
@@ -62,6 +69,13 @@ services:
       timeout: 5s
       retries: 20
       start_period: 10s
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "8025:8025"
+    expose:
+      - "1025"
 
 volumes:
   composer_cache:

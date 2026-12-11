@@ -15,7 +15,7 @@ Development must be incremental, testable, and organized into clearly defined ph
 
 ## Confirmed Product Direction — 2026-12-10
 
-This addendum supersedes conflicting single-owner assumptions elsewhere in this brief. Myfolio is being expanded into a multi-tenant service for individual portfolio/resume sites. The decisions below are approved for future implementation; this document records scope and does not imply the SaaS features are already implemented.
+This addendum supersedes conflicting single-owner assumptions elsewhere in this brief. Myfolio is a multi-user service for individual portfolio/resume sites. Core registration, ownership, approval, role moderation, path aliases, and two selectable themes are implemented. Messaging integrations and custom domains remain planned work.
 
 - Customers can register and edit their own resume without requiring the platform administrator to make routine content changes.
 - The platform administrator must approve each user account and each resume independently. The administrator can block either one independently. Email verification and administrator approval are separate requirements.

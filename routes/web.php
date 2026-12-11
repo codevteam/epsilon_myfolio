@@ -1,8 +1,14 @@
 <?php
 
+use App\Http\Controllers\Admin\ModerationController;
+use App\Http\Controllers\PortfolioController;
+use App\Http\Controllers\PortfolioMessageController;
 use Illuminate\Support\Facades\Route;
 
-Route::inertia('/', 'Welcome')->name('home');
+Route::get('/', [PortfolioController::class, 'show'])->name('home');
+Route::get('/u/{slug}', [PortfolioController::class, 'showBySlug'])->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')->name('portfolio.public');
+Route::post('/u/{slug}/messages', [PortfolioMessageController::class, 'store'])
+    ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')->middleware('throttle:5,1')->name('portfolio.messages.store');
 
 Route::get('/resume.pdf', function () {
     $lines = [
@@ -36,7 +42,7 @@ Route::get('/resume.pdf', function () {
         '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
         '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>',
         '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
-        '<< /Length '.strlen($content)." >>\nstream\n".$content."endstream",
+        '<< /Length '.strlen($content)." >>\nstream\n".$content.'endstream',
     ];
     $pdf = "%PDF-1.4\n";
     $offsets = [0];
@@ -70,8 +76,32 @@ Route::get('/{locale}/posts/{slug}', function (string $locale, string $slug) {
     return inertia('Project/Show', ['locale' => $locale, 'slug' => $slug]);
 })->name('posts.show');
 
-Route::middleware(['auth', 'verified', 'cms-admin'])->group(function () {
-    Route::inertia('dashboard', 'Dashboard')->name('dashboard');
+Route::post('/{slug}/messages', [PortfolioMessageController::class, 'store'])
+    ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')->middleware('throttle:5,1')->name('portfolio.root-messages.store');
+
+Route::middleware(['auth', 'verified', 'account-active'])->group(function () {
+    Route::get('dashboard', [PortfolioController::class, 'dashboard'])->name('dashboard');
+    Route::put('dashboard/portfolio', [PortfolioController::class, 'update'])->name('portfolio.update');
+    Route::post('dashboard/address-request', [PortfolioController::class, 'requestAddress'])->name('portfolio.address-request');
+    Route::post('dashboard/aliases', [PortfolioController::class, 'storeAlias'])->name('aliases.store');
+    Route::delete('dashboard/aliases/{alias}', [PortfolioController::class, 'deleteAlias'])->name('aliases.destroy');
+    Route::put('dashboard/messages/{message}/read', [PortfolioMessageController::class, 'markRead'])->name('messages.read');
+    Route::post('dashboard/entries', [PortfolioController::class, 'storeEntry'])->name('entries.store');
+    Route::put('dashboard/entries/{entry}', [PortfolioController::class, 'updateEntry'])->name('entries.update');
+    Route::delete('dashboard/entries/{entry}', [PortfolioController::class, 'deleteEntry'])->name('entries.destroy');
+    Route::post('dashboard/skills', [PortfolioController::class, 'storeSkill'])->name('skills.store');
+    Route::delete('dashboard/skills/{skill}', [PortfolioController::class, 'deleteSkill'])->name('skills.destroy');
 });
+
+Route::middleware(['auth', 'verified', 'account-active', 'cms-admin'])->prefix('dashboard/admin')->name('admin.')->group(function () {
+    Route::get('/', [ModerationController::class, 'index'])->name('moderation');
+    Route::put('users/{user}/status', [ModerationController::class, 'updateUserStatus'])->name('users.status');
+    Route::put('users/{user}/role', [ModerationController::class, 'updateUserRole'])->name('users.role');
+    Route::put('portfolios/{portfolio}/status', [ModerationController::class, 'updatePortfolioStatus'])->name('portfolios.status');
+    Route::put('portfolios/{portfolio}/address-status', [ModerationController::class, 'updateAddressStatus'])->name('portfolios.address-status');
+});
+
+Route::get('/{slug}', [PortfolioController::class, 'showBySlug'])
+    ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')->name('portfolio.root');
 
 require __DIR__.'/settings.php';

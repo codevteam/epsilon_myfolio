@@ -1,25 +1,22 @@
-# Phase 0 Checklist
+# Multi-user resume builder tasks
 
-## Product Design Restart Checklist
-
-- [ ] Read `doc/1-product-design.md` as the active visual spec.
-- [ ] Define spatial tokens, material, motion, and theme variants.
-- [ ] Create new native Penpot source file and design system pages.
-- [ ] Create public desktop/mobile, both locales/themes, homepage and post detail frames.
-- [ ] Create CMS desktop/tablet/mobile module frames, both themes/locales.
-- [ ] Specify and connect key interactions, overlays, navigation, and reduced-motion behavior.
-- [ ] Verify all boards have visible children, no canvas offsets, and editable text.
-- [ ] Deliver the new Penpot file and source generator path.
-
-- [x] Read the product specification and inspect the workspace.
-- [x] Verify local Docker, PHP, Composer, Node, and npm availability.
-- [x] Confirm the current Laravel/PHP/Node/MySQL compatibility baseline from primary sources.
-- [x] Create Docker development configuration for Laravel Vue/Inertia and MySQL.
-- [x] Build PHP 8.5.9 and Node 26.13.1 Docker images and verify runtime versions.
-- [x] Document MySQL connection settings and planned schema.
-- [x] Start MySQL 8.4 and verify healthy status plus a PHP PDO connection.
-- [x] Add README, architecture, database, implementation plan, changelog, and focused setup checklist.
-- [x] Create Laravel 13 Vue/Inertia scaffold from the official starter kit.
-- [x] Verify MySQL health and PHP PDO connectivity from the app image.
-- [x] Verify Laravel startup (HTTP 200), frontend build, TypeScript, MySQL migrations, and 42 baseline tests (147 assertions).
-- [x] Record Phase 0 completion; wait for approval before Phase 1.
+- [x] Add role, account status, portfolio slug, aliases, and moderation-event migrations/models.
+  - Acceptance: existing configured account is promoted safely; existing non-admin accounts remain unapproved.
+  - Verify: focused migration and model tests on isolated test database.
+- [x] Enable registration and provision a pending owner resume.
+  - Acceptance: customers get no admin permissions and cannot publish before separate approvals.
+  - Verify: registration feature tests.
+- [x] Resolve public canonical URLs and aliases.
+  - Acceptance: only approved account + approved resume resolves; `/` still shows the configured admin profile.
+  - Verify: public resolver feature tests.
+- [x] Add role-scoped moderation in the existing CMS.
+  - Acceptance: admin can approve/block accounts and resumes independently; every moderation action is audited.
+  - Verify: authorization and moderation feature tests.
+- [x] Add owner slug/alias and state controls while preserving theme choices.
+  - Acceptance: customer changes affect only their own profile and both themes remain selectable.
+  - Verify: feature tests, type check, build, and browser review.
+- [x] Add per-resume contact inbox and route public messages to the matching owner.
+  - Acceptance: profile messages are scoped to that resume; owner can mark messages read; admin can review recent messages.
+  - Verify: message feature tests and public profile browser review.
+- [x] Record implemented decisions and remaining external bot integration in project documentation.
+  - Acceptance: registration, approval/blocking, ownership, multiple addresses, and two themes are documented; Telegram/Bale integration remains explicitly future work.

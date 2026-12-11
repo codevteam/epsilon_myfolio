@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted for future implementation. Product decisions confirmed on 2026-12-10.
+Accepted. Core registration, owner-scoped resumes, role-based moderation, separate account/resume approval, path aliases, and a per-resume web contact inbox are implemented in ADR-003. Bot delivery and replies remain future work.
 
 ## Context
 
