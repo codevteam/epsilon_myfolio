@@ -5,34 +5,86 @@ on:
     branches:
       - main
   pull_request:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Deploy the latest main branch to aboutmy.ir"
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
+concurrency:
+  group: epsilon-myfolio-production
+  cancel-in-progress: false
+
 jobs:
   ci:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-
       - name: Setup PHP
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
         with:
           php-version: '8.5'
           tools: composer:v2
           coverage: none
-
       - name: Setup Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '22'
-
       - name: Setup Application
         run: composer setup
-
       - name: Run CI Checks
         run: composer ci:check
+
+  deploy:
+    needs: ci
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      ((github.event_name == 'push' && vars.EPSILON_PRODUCTION_DEPLOY == 'enabled') ||
+       (github.event_name == 'workflow_dispatch' && inputs.confirm == true))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: {}
+    steps:
+      - name: Configure SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          : "${DEPLOY_SSH_KEY:?Missing DEPLOY_SSH_KEY secret}"
+          : "${DEPLOY_KNOWN_HOSTS:?Missing DEPLOY_KNOWN_HOSTS secret}"
+          install -m 700 -d "$HOME/.ssh"
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$HOME/.ssh/epsilon-myfolio-deploy"
+          chmod 600 "$HOME/.ssh/epsilon-myfolio-deploy"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/known_hosts"
+      - name: Deploy on server
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          set -euo pipefail
+          : "${DEPLOY_HOST:?Missing DEPLOY_HOST secret}"
+          : "${DEPLOY_USER:?Missing DEPLOY_USER secret}"
+          ssh \
+            -i "$HOME/.ssh/epsilon-myfolio-deploy" \
+            -o BatchMode=yes \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+            "$DEPLOY_USER@$DEPLOY_HOST"
+      - name: Check website response
+        run: |
+          curl --fail --silent --show-error --retry 5 --retry-delay 2 --retry-connrefused --output /dev/null https://aboutmy.ir/
+          curl --fail --silent --show-error --retry 5 --retry-delay 2 --retry-connrefused --output /dev/null https://aboutmy.ir/login
+      - name: Remove temporary SSH files
+        if: always()
+        run: rm -f "$HOME/.ssh/epsilon-myfolio-deploy"
