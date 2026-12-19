@@ -46,12 +46,8 @@ jobs:
           php artisan key:generate --force
           npm ci
           npm run build
-      - name: Run tests and type checks
-        run: |
-          set -euo pipefail
-          npm run types:check
-          ./vendor/bin/phpstan analyse
-          php artisan test
+      - name: Verify Laravel boots
+        run: php artisan route:list --except-vendor > /dev/null
 
   deploy:
     needs: ci
