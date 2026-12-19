@@ -46,8 +46,12 @@ jobs:
           php artisan key:generate --force
           npm ci
           npm run build
-      - name: Run CI Checks
-        run: composer ci:check
+      - name: Run tests and type checks
+        run: |
+          set -euo pipefail
+          npm run types:check
+          ./vendor/bin/phpstan analyse
+          php artisan test
 
   deploy:
     needs: ci
