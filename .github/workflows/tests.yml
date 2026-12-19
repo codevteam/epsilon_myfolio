@@ -61,12 +61,12 @@ jobs:
     steps:
       - name: Configure SSH
         env:
-          DEPLOY_SSH_KEY: ${{{ secrets.DEPLOY_SSH_KEY }}
-          DEPLOY_KNOWN_HOSTS: ${{{ secrets.DEPLOY_KNOWN_HOSTS }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
         run: |
           set -euo pipefail
-          : "${{DEPLOY_SSH_KEY:?Missing DEPLOY_SSH_KEY secret}"
-          : "${{DEPLOY_KNOWN_HOSTS:?Missing DEPLOY_KNOWN_HOSTS secret}"
+          : "${DEPLOY_SSH_KEY:?Missing DEPLOY_SSH_KEY secret}"
+          : "${DEPLOY_KNOWN_HOSTS:?Missing DEPLOY_KNOWN_HOSTS secret}"
           install -m 700 -d "$HOME/.ssh"
           printf '%s\n' "$DEPLOY_SSH_KEY" > "$HOME/.ssh/epsilon-myfolio-deploy"
           chmod 600 "$HOME/.ssh/epsilon-myfolio-deploy"
@@ -74,12 +74,12 @@ jobs:
           chmod 600 "$HOME/.ssh/known_hosts"
       - name: Deploy on server
         env:
-          DEPLOY_HOST: ${{{ secrets.DEPLOY_HOST }}
-          DEPLOY_USER: ${{{ secrets.DEPLOY_USER }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
         run: |
           set -euo pipefail
-          : "${{DEPLOY_HOST:?Missing DEPLOY_HOST secret}"
-          : "${{DEPLOY_USER:?Missing DEPLOY_USER secret}"
+          : "${DEPLOY_HOST:?Missing DEPLOY_HOST secret}"
+          : "${DEPLOY_USER:?Missing DEPLOY_USER secret}"
           ssh \
             -i "$HOME/.ssh/epsilon-myfolio-deploy" \
             -o BatchMode=yes \
