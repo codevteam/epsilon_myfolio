@@ -8,7 +8,7 @@ import { send } from '@/routes/verification';
 
 defineOptions({
     layout: {
-        title: 'Email verification',
+        title: 'Verify your AboutMy email',
         description:
             'Please verify your email address by clicking on the link we just emailed to you.',
     },
@@ -20,7 +20,7 @@ defineProps<{
 </script>
 
 <template>
-    <Head title="Email verification" />
+    <Head title="Email verification — AboutMy" />
 
     <div
         v-if="status === 'verification-link-sent'"

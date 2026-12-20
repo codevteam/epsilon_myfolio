@@ -31,7 +31,7 @@ services:
       MAIL_USERNAME: null
       MAIL_PASSWORD: null
       MAIL_FROM_ADDRESS: hello@example.com
-      MAIL_FROM_NAME: Epsilon Myfolio
+      MAIL_FROM_NAME: AboutMy
     ports:
       - "8000:8000"
     depends_on:

@@ -77,7 +77,7 @@ const copy = computed(() =>
               website: 'وب‌سایت',
               email: 'ایمیل',
               language: 'EN',
-              made: 'ساخته‌شده در Myfolio',
+              made: 'ساخته‌شده در AboutMy',
           }
         : {
               nav: ['About', 'Skills', 'Journey', 'Projects', 'Contact'],
@@ -100,7 +100,7 @@ const copy = computed(() =>
               website: 'Website',
               email: 'Email',
               language: 'فا',
-              made: 'Made with Myfolio',
+              made: 'Made with AboutMy',
           },
 );
 const groups = computed(() => [

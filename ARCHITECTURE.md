@@ -2,7 +2,7 @@
 
 ## Product shape
 
-Myfolio is a multi-tenant portfolio and resume service. It remains a single Laravel application: Laravel owns routing, validation, authorization, persistence, and Inertia responses; Vue 3 and TypeScript provide the interactive UI. Do not introduce microservices or a separate REST API without a demonstrated requirement.
+AboutMy (technical repository name: `epsilon_myfolio`) is a multi-user professional identity and resume service. It remains a single Laravel application: Laravel owns routing, validation, authorization, persistence, and Inertia responses; Vue 3 and TypeScript provide the interactive UI. Do not introduce microservices or a separate REST API without a demonstrated requirement.
 
 The system has three access contexts in one product:
 

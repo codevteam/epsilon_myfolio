@@ -169,8 +169,8 @@ main section[id] { scroll-snap-align:start; scroll-margin-top:12px; }
 }
 
 /* Phase 5 — quiet, information-first CMS workspace. */
-.cms { --cms-bg:#f5f6f8; --cms-surface:#fff; --cms-ink:#20242c; --cms-muted:#747b87; --cms-line:#e4e7ec; --cms-accent:#398f78; min-height:100vh; display:flex; background:var(--cms-bg); color:var(--cms-ink); font-family:Inter,Vazirmatn,sans-serif; font-size:13px; }
-.dark .cms { --cms-bg:#111318; --cms-surface:#191d24; --cms-ink:#f5f6f8; --cms-muted:#a6acb7; --cms-line:#303641; --cms-accent:#4eaa91; }
+.cms { --cms-bg:#f5f6f1; --cms-surface:#fff; --cms-ink:#20231c; --cms-muted:#6f7569; --cms-line:#e2e5da; --cms-accent:#536b2d; min-height:100vh; display:flex; background:var(--cms-bg); color:var(--cms-ink); font-family:Inter,Vazirmatn,sans-serif; font-size:13px; }
+.dark .cms { --cms-bg:#111310; --cms-surface:#191c17; --cms-ink:#f3f2ee; --cms-muted:#aaa99f; --cms-line:#30332d; --cms-accent:#c8f36b; }
 .cms * { box-sizing:border-box; }
 .cms button,.cms input,.cms select,.cms textarea { font:inherit; }
 .cms button:focus-visible,.cms a:focus-visible,.cms input:focus-visible,.cms select:focus-visible,.cms textarea:focus-visible { outline:2px solid var(--cms-accent); outline-offset:3px; }
@@ -211,6 +211,7 @@ main section[id] { scroll-snap-align:start; scroll-margin-top:12px; }
 .cms-page-heading h1 { margin:0; font-size:28px; font-weight:550; letter-spacing:-.04em; }
 .cms-page-heading p:last-child { margin:8px 0 0; color:var(--cms-muted); font-size:11px; }
 .cms-primary { min-height:36px; padding:0 13px; border:0; background:var(--cms-accent); color:#fff; font-size:10px; font-weight:600; cursor:pointer; }
+.dark .cms-primary { color:#1b2012; }
 .cms-primary:disabled { opacity:.48; cursor:not-allowed; }
 .cms-welcome { min-height:190px; position:relative; display:flex; align-items:center; justify-content:space-between; overflow:hidden; padding:28px 34px; background:var(--cms-surface); border:1px solid var(--cms-line); }
 .cms-welcome-kicker { color:var(--cms-accent); font-size:8px; font-weight:600; letter-spacing:.14em; }

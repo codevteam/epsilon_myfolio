@@ -119,7 +119,7 @@ function sendMessage() {
                         :alt="name"
                     /><span v-else>{{ name.slice(0, 1) }}</span>
                     <div class="classic-card-caption">
-                        <small>MYFOLIO / 01</small><strong>{{ name }}</strong
+                        <small>ABOUTMY / 01</small><strong>{{ name }}</strong
                         ><span>{{ title }}</span>
                     </div>
                 </div>
@@ -340,7 +340,7 @@ function sendMessage() {
             </section>
         </main>
         <footer class="classic-footer">
-            <span>MYFOLIO</span><span>{{ name }}</span>
+            <span>ABOUTMY</span><span>{{ name }}</span>
         </footer>
     </div>
 </template>

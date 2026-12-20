@@ -1,5 +1,7 @@
 # MYFOLIO — Complete Visual Redesign & Interactive 3D Experience
 
+> **Rebrand note (2026-12-11):** The customer-facing product brand is now **AboutMy**, with the line «هر آنچه منم». This earlier brief remains a visual reference only; references below to the Myfolio brand name are superseded. Preserve the technical repository name `epsilon_myfolio` and the two selectable portfolio themes.
+
 ## 1. Your Mission
 
 Redesign Myfolio as a premium, distinctive, interactive personal digital identity and portfolio platform.

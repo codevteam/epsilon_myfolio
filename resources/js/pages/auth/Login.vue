@@ -14,8 +14,8 @@ import PasskeyVerify from '@/components/PasskeyVerify.vue';
 
 defineOptions({
     layout: {
-        title: 'Log in to your account',
-        description: 'Enter your email and password below to log in',
+        title: 'Log in to AboutMy',
+        description: 'Sign in to your AboutMy space.',
     },
 });
 
@@ -26,7 +26,7 @@ defineProps<{
 </script>
 
 <template>
-    <Head title="Log in" />
+    <Head title="Log in to AboutMy" />
 
     <div
         v-if="status"

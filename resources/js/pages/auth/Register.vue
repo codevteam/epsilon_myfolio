@@ -15,14 +15,14 @@ defineProps<{
 
 defineOptions({
     layout: {
-        title: 'Create an account',
-        description: 'Enter your details below to create your account',
+        title: 'Create your AboutMy page',
+        description: 'Start collecting the things that make you, you.',
     },
 });
 </script>
 
 <template>
-    <Head title="Register" />
+    <Head title="Join AboutMy" />
 
     <Form
         action="/register"

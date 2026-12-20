@@ -180,14 +180,14 @@ function switchLocale() {
 </script>
 
 <template>
-    <Head :title="fa ? 'مدیریت رزومه — Myfolio' : 'Portfolio CMS — Myfolio'" />
+    <Head :title="fa ? 'فضای من — AboutMy' : 'My space — AboutMy'" />
     <div class="cms" :dir="fa ? 'rtl' : 'ltr'">
         <aside class="cms-sidebar" :class="{ 'cms-sidebar--open': menuOpen }">
             <a class="cms-brand" href="/"
-                ><span class="cms-mark">m<span>.</span></span
-                ><span
-                    >myfolio<span class="cms-brand-sub"
-                        >STUDIO / CMS</span
+                ><span class="cms-mark">A<span>M</span></span
+                    ><span
+                    >AboutMy<span class="cms-brand-sub"
+                        >YOUR SPACE</span
                     ></span
                 ></a
             >
@@ -245,7 +245,7 @@ function switchLocale() {
                     ☰
                 </button>
                 <div class="cms-breadcrumb">
-                    <span>Myfolio</span><i>/</i
+                    <span>AboutMy</span><i>/</i
                     ><strong>{{
                         sections.find((item) => item.key === active)?.label
                     }}</strong>
@@ -265,8 +265,8 @@ function switchLocale() {
                         <p class="cms-overline">
                             {{
                                 fa
-                                    ? 'فضای کاری / MYFOLIO'
-                                    : 'WORKSPACE / MYFOLIO'
+                                    ? 'فضای من / ABOUTMY'
+                                    : 'MY SPACE / ABOUTMY'
                             }}
                         </p>
                         <h1>
@@ -676,11 +676,11 @@ function switchLocale() {
                                 /><span
                                     class="theme-swatch theme-swatch--myfolio"
                                 ></span
-                                ><strong>Myfolio</strong
+                                ><strong>AboutMy Signature</strong
                                 ><small>{{
                                     fa
                                         ? 'پوستهٔ تیره با رنگ‌های بنفش و فیروزه‌ای، مناسب پروفایل توسعه‌دهنده.'
-                                        : 'Dark, purple and teal portfolio design inspired by myfolio.ir.'
+                                        : 'A dark, spatial profile theme designed for AboutMy.'
                                 }}</small></label
                             ><label
                                 class="cms-theme-choice"
@@ -697,8 +697,8 @@ function switchLocale() {
                                 ><strong>{{ fa ? 'کلاسیک' : 'Classic' }}</strong
                                 ><small>{{
                                     fa
-                                        ? 'پوستهٔ تحریریه‌ای فعلی Myfolio با رنگ سبز.'
-                                        : 'The original editorial Myfolio layout with green accents.'
+                                        ? 'پوستهٔ تیره و فضایی AboutMy.'
+                                        : 'The dark, spatial AboutMy signature theme.'
                                 }}</small></label
                             >
                         </div>
@@ -718,7 +718,7 @@ function switchLocale() {
                     </form>
                 </section>
                 <footer class="cms-footer">
-                    <span>MYFOLIO CMS</span
+                    <span>ABOUTMY</span
                     ><span>{{
                         fa
                             ? 'ساخته‌شده برای روایت حرفه‌ای شما'

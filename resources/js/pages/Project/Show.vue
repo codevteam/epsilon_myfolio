@@ -13,7 +13,7 @@ const isFa = computed(() => props.locale === 'fa');
         <meta property="og:type" content="article" />
     </Head>
     <main class="folio case-page" :dir="isFa ? 'rtl' : 'ltr'" :lang="locale">
-        <header class="topbar case-topbar"><a class="wordmark" :href="`/${locale}`"><span class="mark">m<span>.</span></span><span class="wordmark-name">myfolio</span></a><a class="resume-link" :href="`/${locale}#projects`">{{ isFa ? 'بازگشت به نمونه‌کارها' : 'Back to portfolio' }} <span class="arrow">↗</span></a></header>
+        <header class="topbar case-topbar"><a class="wordmark" :href="`/${locale}`"><span class="wordmark-name">AboutMy</span></a><a class="resume-link" :href="`/${locale}#projects`">{{ isFa ? 'بازگشت به نمونه‌کارها' : 'Back to portfolio' }} <span class="arrow">↗</span></a></header>
         <article class="case-page-content section-wrap">
             <p class="eyebrow">{{ isFa ? 'مطالعهٔ مفهومی · پروژهٔ نمایشی' : 'Concept study · Demonstration project' }}</p>
             <h1>{{ isFa ? 'استودیو؛ تجربه‌ای برای وب انسانی‌تر' : 'Studio — a more human web experience' }}</h1>

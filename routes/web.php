@@ -5,6 +5,17 @@ use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\PortfolioMessageController;
 use Illuminate\Support\Facades\Route;
 
+//
+Route::domain('hsanadgol.ir')
+    ->get('/', [PortfolioController::class, 'showBySlug'])
+    ->defaults('slug', 'hossain-sanadgol')
+    ->name('portfolio.hsanadgol');
+
+Route::domain('www.hsanadgol.ir')
+    ->get('/', [PortfolioController::class, 'showBySlug'])
+    ->defaults('slug', 'hossain-sanadgol')
+    ->name('portfolio.www-hsanadgol');
+
 Route::get('/', [PortfolioController::class, 'show'])->name('home');
 Route::get('/u/{slug}', [PortfolioController::class, 'showBySlug'])->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')->name('portfolio.public');
 Route::post('/u/{slug}/messages', [PortfolioMessageController::class, 'store'])

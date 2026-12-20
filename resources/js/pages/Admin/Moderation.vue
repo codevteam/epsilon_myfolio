@@ -72,10 +72,10 @@ function shortType(type: string) {
 </script>
 
 <template>
-    <Head title="User moderation — Myfolio" />
+    <Head title="AboutMy — Admin review" />
     <main class="moderation" dir="auto">
         <header class="moderation-header">
-            <a class="moderation-brand" href="/dashboard">myfolio<span>.</span></a>
+            <a class="moderation-brand" href="/dashboard">AboutMy</a>
             <div>
                 <p>PLATFORM ADMINISTRATION</p>
                 <h1>Accounts & resumes</h1>
